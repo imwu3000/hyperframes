@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="icon" href="data:,"><script src="assets/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body,#root{width:1920px;height:1080px;overflow:hidden;background:#0b1620;color:#eef8ee;font-family:Arial,sans-serif}
+#card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 176px}
+#mark{display:flex;gap:14px;height:108px;align-items:end}
+#mark b{display:block;width:58px;height:96px;background:#87f3c7;transform-origin:bottom;border-radius:9px}
+#mark b:nth-child(2){height:74px;background:#55ccaa}
+#mark b:nth-child(3){height:46px;background:#319688}
+h1{font-size:218px;letter-spacing:-13px;margin:38px 0 42px;line-height:1.06}
+#rule{height:5px;background:#263e49}
+#progress{height:100%;background:#87f3c7;transform-origin:left}
+#footer{display:flex;justify-content:space-between;font:32px Consolas,monospace;letter-spacing:3px;color:#a4dece;margin-top:42px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+<section id="card">
+  <div id="mark" class="clip" data-start="0" data-duration="4" data-track-index="0"><b></b><b></b><b></b></div>
+  <h1 id="title" class="clip" data-start="0" data-duration="4" data-track-index="1">HyperFrames</h1>
+  <div id="rule" class="clip" data-start="0" data-duration="4" data-track-index="2"><span style="display:block" id="progress"></span></div>
+  <div id="footer"><span>LOCAL STUDIO</span><span>1920 × 1080 &nbsp; / &nbsp; 30 FPS</span></div>
+</section>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.from('#mark b',{scaleY:0.15,stagger:0.09,duration:0.65,ease:'power3.out'},0)
+  .from('#title',{y:24,opacity:0.84,duration:0.65,ease:'power3.out'},0.12)
+  .from('#footer',{y:18,opacity:0,duration:0.5,ease:'power2.out'},0.48)
+  .fromTo('#progress',{scaleX:0},{scaleX:1,ease:'none',duration:3.9},0)
+  .to('#mark b',{scaleY:0.5,duration:0.45,stagger:0.14,repeat:1,yoyo:true,ease:'sine.inOut'},1.9);
+window.__timelines = window.__timelines || {};
+window.__timelines.main=tl;
+tl.seek(0);
+</script>
+</body>
+</html>
+
+
